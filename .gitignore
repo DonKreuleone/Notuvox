@@ -1,0 +1,26 @@
+# macOS and personal Xcode state
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.swiftpm/
+
+# Signing credentials and private configuration
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.key
+.env
+.env.*
+
+# Local recordings and exports
+*.caf
+*.m4a
+*.wav
+*.aiff
+*.mp3
+*.xcappdata
