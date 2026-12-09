@@ -11,6 +11,16 @@ struct VoiceNote: Identifiable, Codable, Hashable, Sendable {
     var transcript = ""
     var summary = ""
 
+    var canForward: Bool { !summary.isEmpty || !transcript.isEmpty }
+
+    /// Lesbarer Klartext zum Weiterleiten per Mail oder Messenger, ohne Markdown-Zeichen.
+    func shareText(includeTranscript: Bool) -> String {
+        var parts = [title, createdAt.formatted(date: .long, time: .shortened)]
+        if !summary.isEmpty { parts.append("Zusammenfassung und Aufgaben (KI-generiert)\n\(summary)") }
+        if includeTranscript && !transcript.isEmpty { parts.append("Transkript\n\(transcript)") }
+        return parts.joined(separator: "\n\n")
+    }
+
     var exportText: String {
         "# \(title)\n\n\(createdAt.formatted(date: .long, time: .shortened))\n\n## Zusammenfassung & Aufgaben\n\n\(summary.isEmpty ? "Noch keine Zusammenfassung." : summary)\n\n## Transkript\n\n\(transcript)"
     }

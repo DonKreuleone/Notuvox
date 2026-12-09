@@ -1,6 +1,10 @@
-# Prüfstatus Notuvox 0.3.3 (Build 7)
+# Prüfstatus Notuvox 0.3.4 (Build 8)
 
 Stand 9. Dezember 2026.
+
+## Neu in 0.3.4
+
+Notizen weiterleiten (Notizansicht, Wischen nach rechts und langes Drücken in der Liste). Simulator geprüft, Wischaktion und Menü öffnen den Teilen-Dialog, kopierter Text für beide Varianten kontrolliert. Neue Datenprüfung für den Weiterleitungstext bestanden. Auf dem iPhone noch nicht installiert, Versand an echte Apps wie Mail oder WhatsApp noch nicht am Gerät geprüft.
 
 ## Neu in 0.3.3
 

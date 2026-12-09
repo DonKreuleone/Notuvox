@@ -16,6 +16,10 @@ import Foundation
         assert(store.notes.count == 1 && store.notes[0].summary == note.summary)
         assert(note.exportText.contains(note.transcript))
         assert(note.exportText.contains(note.summary))
+        let shortShare = note.shareText(includeTranscript: false), fullShare = note.shareText(includeTranscript: true)
+        assert(shortShare.contains(note.summary) && !shortShare.contains(note.transcript), "Summary-only forward excludes transcript")
+        assert(fullShare.contains(note.summary) && fullShare.contains(note.transcript) && fullShare.hasPrefix(note.title))
+        assert(!fullShare.contains("#"), "Forwarded text has no Markdown headings")
         let audio = root.appendingPathComponent("audio.m4a")
         try Data([1, 2, 3]).write(to: audio)
         try store.delete(note)
@@ -62,6 +66,6 @@ import Foundation
             assert(chunks.joined() == text, "Chunking must not drop or repeat text")
             assert(chunks.allSatisfy { !$0.isEmpty && $0.count <= 2400 })
         }
-        print("PASS: restart, update, selected export, batch deletion, unselected note retained, export preserved, corruption protection, path containment, lossless chunking")
+        print("PASS: restart, update, forward text, selected export, batch deletion, unselected note retained, export preserved, corruption protection, path containment, lossless chunking")
     }
 }

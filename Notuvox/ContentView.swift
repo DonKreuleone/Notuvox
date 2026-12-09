@@ -15,6 +15,46 @@ enum Palette {
     static let muted = Color(red: 183/255, green: 176/255, blue: 194/255)
 }
 
+/// Weiterleiten-Optionen für eine Notiz, genutzt in der Liste und in der Notizansicht.
+@ViewBuilder func forwardLinks(for note: VoiceNote) -> some View {
+    if !note.summary.isEmpty {
+        ShareLink(item: note.shareText(includeTranscript: false), subject: Text(note.title)) {
+            Label("Nur Zusammenfassung", systemImage: "text.badge.checkmark")
+        }
+    }
+    if !note.transcript.isEmpty {
+        ShareLink(item: note.shareText(includeTranscript: true), subject: Text(note.title)) {
+            Label(note.summary.isEmpty ? "Transkript" : "Zusammenfassung und Transkript", systemImage: "doc.plaintext")
+        }
+    }
+}
+
+struct ForwardRequest: Identifiable {
+    let id = UUID()
+    let text: String
+    let subject: String
+}
+
+#if os(iOS)
+/// Teilen-Dialog für Aktionen, in denen ShareLink nicht funktioniert (etwa Wischaktionen).
+struct ForwardSheet: UIViewControllerRepresentable {
+    let request: ForwardRequest
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [ForwardItem(text: request.text, subject: request.subject)], applicationActivities: nil)
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+final class ForwardItem: NSObject, UIActivityItemSource {
+    let text: String
+    let subject: String
+    init(text: String, subject: String) { self.text = text; self.subject = subject }
+    func activityViewControllerPlaceholderItem(_ controller: UIActivityViewController) -> Any { text }
+    func activityViewController(_ controller: UIActivityViewController, itemForActivityType type: UIActivity.ActivityType?) -> Any? { text }
+    func activityViewController(_ controller: UIActivityViewController, subjectForActivityType type: UIActivity.ActivityType?) -> String { subject }
+}
+#endif
+
 struct ExportRequest: Identifiable {
     let id = UUID()
     let url: URL
@@ -36,6 +76,7 @@ struct ContentView: View {
     @ViewState<Set<UUID>> private var pendingDeleteIDs = []
     @ViewState<Bool> private var confirmDelete = false
     @ViewState<ExportRequest?> private var exportRequest: ExportRequest?
+    @ViewState<ForwardRequest?> private var forwardRequest: ForwardRequest?
     @ViewState<String?> private var exportNotice: String?
 
     private var busy: Bool { preparing || audio.recordingID != nil || processor.noteID != nil }
@@ -104,6 +145,17 @@ struct ContentView: View {
                     noteRow(note)
                         .listRowInsets(EdgeInsets(top: 6, leading: 22, bottom: 6, trailing: 22))
                         .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                        .swipeActions(edge: .leading, allowsFullSwipe: false) {
+                            if !selecting && note.canForward {
+                                Button {
+                                    forwardRequest = ForwardRequest(text: note.shareText(includeTranscript: true), subject: note.title)
+                                } label: { Label("Weiterleiten", systemImage: "arrowshape.turn.up.right") }
+                                .tint(Palette.violet)
+                            }
+                        }
+                        .contextMenu {
+                            if !selecting && note.canForward { forwardLinks(for: note) }
+                        }
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             if !selecting && !busy && store.loadError == nil {
                                 Button(role: .destructive) {
@@ -130,6 +182,9 @@ struct ContentView: View {
             .sheet(isPresented: $showInfo) { information }
             .sheet(isPresented: $showStorage) { storageInformation }
             #if os(iOS)
+            .sheet(item: $forwardRequest) { request in
+                ForwardSheet(request: request).presentationDetents([.medium, .large])
+            }
             .sheet(item: $exportRequest) { request in
                 FolderExportPicker(url: request.url) { saved in
                     exportRequest = nil
@@ -456,17 +511,23 @@ struct NoteDetailView: View {
                     if !note.summary.isEmpty {
                         Label("KI-Zusammenfassung · Bitte anhand des Transkripts prüfen.", systemImage: "sparkles").font(.caption).foregroundStyle(Palette.muted)
                     }
-                    textCard("Transkript", text: note.transcript.isEmpty ? "Noch kein Transkript. Du kannst die Aufnahme auswerten oder einen Text einfügen." : note.transcript)
-                    HStack {
-                        Button("Titel & Text bearbeiten", systemImage: "pencil") {
-                            draftTitle = note.title
-                            draftTranscript = note.transcript
-                            showEditor = true
-                        }.disabled(locked)
-                        Spacer()
-                        ShareLink(item: note.exportText) { Image(systemName: "square.and.arrow.up") }
-                            .accessibilityLabel("Transkript und Zusammenfassung teilen")
+                    if note.canForward {
+                        Menu {
+                            forwardLinks(for: note)
+                        } label: {
+                            Label("Notiz weiterleiten", systemImage: "arrowshape.turn.up.right")
+                                .font(.headline).frame(maxWidth: .infinity).padding(16)
+                                .foregroundStyle(Palette.emerald)
+                                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Palette.emerald, lineWidth: 1.5))
+                                .contentShape(RoundedRectangle(cornerRadius: 18))
+                        }.buttonStyle(.plain)
                     }
+                    textCard("Transkript", text: note.transcript.isEmpty ? "Noch kein Transkript. Du kannst die Aufnahme auswerten oder einen Text einfügen." : note.transcript)
+                    Button("Titel & Text bearbeiten", systemImage: "pencil") {
+                        draftTitle = note.title
+                        draftTranscript = note.transcript
+                        showEditor = true
+                    }.disabled(locked)
                     Button("Notiz löschen", role: .destructive) { deleteConfirmation = true }.disabled(locked)
                 }.padding(24).frame(maxWidth: 680).frame(maxWidth: .infinity)
             }

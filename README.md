@@ -1,11 +1,12 @@
 # Notuvox
 
-Nativer iPhone-Prototyp 0.3.3 (Build 7) für André, Stand 9. Dezember 2026. Früherer Arbeitsname Merker.
+Nativer iPhone-Prototyp 0.3.4 (Build 8) für André, Stand 9. Dezember 2026. Früherer Arbeitsname Merker.
 
 ## Aktueller Stand
 
 - Violettes N-Logo mit smaragdgrünem Punkt (#14c79a, wie die Homepage von AK Digital Solutions). App-Symbol und Logo im Kopfbereich verwenden dieselbe Bilddatei.
 - Akzentfarbe Smaragd #14c79a statt bisher Lime #bbfa00 (Aufnahmeknopf, Pegel, Auswahlhaken, Zusammenfassungs-Knopf, Links). Dunkler Text darauf hat ein Kontrastverhältnis von etwa 8,4 zu 1.
+- Notizen weiterleiten. In der Notizansicht öffnet „Notiz weiterleiten“ die Wahl zwischen nur Zusammenfassung oder Zusammenfassung und Transkript, danach den iOS-Teilen-Dialog (Mail, Nachrichten, WhatsApp usw.). In der Liste geht das auch per Wischen nach rechts oder langem Drücken. Der Text ist schlichter Klartext ohne Markdown, die Zusammenfassung ist als KI-generiert gekennzeichnet.
 - Xcode-Projekt, Target, Schema, Produkt und App-Einstieg heißen Notuvox.
 - Violette Oberfläche mit Archiv, Suche, Einzelansicht und Mikrofonaufnahme.
 - Unabhängige Schaltflächen im Kopfbereich. Auswählen öffnet ausschließlich den Auswahlmodus, ohne Info- oder Speicherfenster.
