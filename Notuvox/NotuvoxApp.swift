@@ -11,7 +11,7 @@ struct NotuvoxApp: App {
         WindowGroup {
             ContentView(store: store, audio: audio)
                 .preferredColorScheme(.dark)
-                .tint(Palette.lime)
+                .tint(Palette.emerald)
         }
     }
 }

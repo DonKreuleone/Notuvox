@@ -1,10 +1,11 @@
 # Notuvox
 
-Nativer iPhone-Prototyp 0.3.2 (Build 6) für André, Stand 18. November 2026. Früherer Arbeitsname Merker.
+Nativer iPhone-Prototyp 0.3.3 (Build 7) für André, Stand 9. Dezember 2026. Früherer Arbeitsname Merker.
 
 ## Aktueller Stand
 
-- Neues violettes N-Logo mit Limettenpunkt. App-Symbol und Logo im Kopfbereich verwenden dieselbe Bilddatei.
+- Violettes N-Logo mit smaragdgrünem Punkt (#14c79a, wie die Homepage von AK Digital Solutions). App-Symbol und Logo im Kopfbereich verwenden dieselbe Bilddatei.
+- Akzentfarbe Smaragd #14c79a statt bisher Lime #bbfa00 (Aufnahmeknopf, Pegel, Auswahlhaken, Zusammenfassungs-Knopf, Links). Dunkler Text darauf hat ein Kontrastverhältnis von etwa 8,4 zu 1.
 - Xcode-Projekt, Target, Schema, Produkt und App-Einstieg heißen Notuvox.
 - Violette Oberfläche mit Archiv, Suche, Einzelansicht und Mikrofonaufnahme.
 - Unabhängige Schaltflächen im Kopfbereich. Auswählen öffnet ausschließlich den Auswahlmodus, ohne Info- oder Speicherfenster.

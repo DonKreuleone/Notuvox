@@ -1,6 +1,12 @@
-# Prüfstatus Notuvox 0.3.2 (Build 6)
+# Prüfstatus Notuvox 0.3.3 (Build 7)
 
-Stand 18. November 2026.
+Stand 9. Dezember 2026.
+
+## Neu in 0.3.3
+
+Akzentfarbe und Punkt im Logo von Lime #bbfa00 auf Smaragd #14c79a umgestellt. Simulator-Build (iPhone 18 Pro, iOS 27.2) erfolgreich, Start, Auswahlmodus und Notizansicht per Screenshot geprüft, Daten- und Audioprüfungen bestanden. Auf dem iPhone noch nicht installiert.
+
+## Stand 0.3.2
 
 | Prüfung | Ergebnis |
 | --- | --- |

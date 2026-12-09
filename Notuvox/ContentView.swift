@@ -11,7 +11,7 @@ enum Palette {
     static let lavender = Color(red: 200/255, green: 166/255, blue: 255/255)
     static let backgroundGradient = LinearGradient(colors: [Color(red: 45/255, green: 22/255, blue: 70/255), background], startPoint: .topLeading, endPoint: .bottomTrailing)
     static let violet = Color(red: 115/255, green: 57/255, blue: 236/255)
-    static let lime = Color(red: 187/255, green: 250/255, blue: 0)
+    static let emerald = Color(red: 20/255, green: 199/255, blue: 154/255)  // #14c79a, Smaragd der AK-Digital-Solutions-Homepage
     static let muted = Color(red: 183/255, green: 176/255, blue: 194/255)
 }
 
@@ -196,7 +196,7 @@ struct ContentView: View {
             HStack(alignment: .center, spacing: 13) {
                 if selecting {
                     Image(systemName: currentSelection.contains(note.id) ? "checkmark.circle.fill" : "circle")
-                        .font(.title2).foregroundStyle(currentSelection.contains(note.id) ? Palette.lime : Palette.lavender)
+                        .font(.title2).foregroundStyle(currentSelection.contains(note.id) ? Palette.emerald : Palette.lavender)
                 } else {
                     Image(systemName: note.audioFilename == nil ? "text.alignleft" : "waveform")
                         .font(.title3).foregroundStyle(Palette.lavender).frame(width: 34, height: 42)
@@ -287,13 +287,13 @@ struct ContentView: View {
                         if preparing { ProgressView().tint(Palette.background) }
                         else { Image(systemName: audio.recordingID == nil ? "mic.fill" : "stop.fill").font(.system(size: 27, weight: .bold)) }
                     }.frame(width: 68, height: 68).foregroundStyle(Palette.background)
-                        .background(Palette.lime, in: Circle())
+                        .background(Palette.emerald, in: Circle())
                 }.buttonStyle(.plain)
                     .disabled(selecting || preparing || audio.isFinishing || processor.noteID != nil || store.loadError != nil)
                     .accessibilityLabel(audio.recordingID == nil ? "Aufnahme starten" : "Aufnahme stoppen und speichern")
             }
             if audio.recordingID != nil {
-                ProgressView(value: audio.level).tint(Palette.lime).accessibilityLabel("Mikrofonpegel")
+                ProgressView(value: audio.level).tint(Palette.emerald).accessibilityLabel("Mikrofonpegel")
                 Text(audio.inputName + (audio.signalDetected ? " · Tonsignal erkannt" : " · Noch kein Tonsignal erkannt"))
                     .font(.caption)
             }
@@ -443,7 +443,7 @@ struct NoteDetailView: View {
                         } label: {
                             Label(note.transcript.isEmpty ? "Transkribieren & zusammenfassen" : "Zusammenfassung erstellen", systemImage: "sparkles")
                                 .font(.headline).frame(maxWidth: .infinity).padding(18)
-                                .foregroundStyle(Palette.background).background(Palette.lime, in: RoundedRectangle(cornerRadius: 18))
+                                .foregroundStyle(Palette.background).background(Palette.emerald, in: RoundedRectangle(cornerRadius: 18))
                         }.buttonStyle(.plain).disabled(locked || (note.transcript.isEmpty && (note.audioFilename == nil || audioIssue != nil || note.recordingIssue != nil)))
                     }
                     Text("Zur Verarbeitung die App geöffnet lassen. Beim ersten Mal wird gegebenenfalls das Sprachmodell geladen.")
