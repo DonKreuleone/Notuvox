@@ -4,7 +4,7 @@ Stand 9. Dezember 2026.
 
 ## Neu in 0.3.3
 
-Akzentfarbe und Punkt im Logo von Lime #bbfa00 auf Smaragd #14c79a umgestellt. Simulator-Build (iPhone 18 Pro, iOS 27.2) erfolgreich, Start, Auswahlmodus und Notizansicht per Screenshot geprüft, Daten- und Audioprüfungen bestanden. Auf dem iPhone noch nicht installiert.
+Akzentfarbe und Punkt im Logo von Lime #bbfa00 auf Smaragd #14c79a umgestellt. Simulator-Build (iPhone 18 Pro, iOS 27.2) erfolgreich, Start, Auswahlmodus und Notizansicht per Screenshot geprüft, Daten- und Audioprüfungen bestanden. Am 9. Dezember 2026 per Xcode als Update auf dem iPhone 17 Pro Max installiert (ohne Deinstallation) und gestartet. André hat am Gerät bestätigt, dass alle Notizen erhalten sind. Nach dem Bauen musste dem Entwicklerprofil auf dem iPhone erneut vertraut werden.
 
 ## Stand 0.3.2
 
